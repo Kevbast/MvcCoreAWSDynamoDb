@@ -1,0 +1,66 @@
+@model IEnumerable<MvcCoreAWSDynamoDb.Models.Coche>
+
+@{
+    ViewData["Title"] = "Index - Coches";
+}
+
+<h1>Coches</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+    <form method="post">
+        <div class="form-group">
+            <label for="marca">Marca:</label>
+            <input type="text" id="marca" name="marca" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+</p>
+@if (Model != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdCoche)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Marca)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Modelo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imagen)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdCoche)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Marca)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Modelo)
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.Imagen))
+                        {
+                            <img src="@item.Imagen" alt="@item.Modelo" width="100" />
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.IdCoche">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IdCoche" class="text-danger" onclick="return confirm('Are you sure you want to delete this?');">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
